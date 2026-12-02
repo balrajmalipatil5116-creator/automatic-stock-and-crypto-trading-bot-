@@ -1,0 +1,101 @@
+/* ASTB "agent console" skin: thin teal-edged panels with corner ticks, mono labels, status tags.
+   Loaded after terminal.css / fx.css, so it only overrides looks. Dark theme only; the light theme keeps its own style. */
+:root:not([data-theme="light"]) {
+  --ink: #04070a; --panel: #080d12; --raise: #0d151c; --line: #15242c;
+  --signal: #3be8e0; --brand: #3be8e0; --muted: #6f8794; --text: #e8f1f4;
+}
+:root:not([data-theme="light"]) body { background: radial-gradient(900px 420px at 72% -80px, rgba(59,232,224,.10), transparent 70%), #04070a; }
+
+/* panels + KPI cells: square-ish, hairline border, four teal corner ticks */
+:root:not([data-theme="light"]) .panel,
+:root:not([data-theme="light"]) .cell,
+:root:not([data-theme="light"]) .ag-card,
+:root:not([data-theme="light"]) .ag-trace {
+  position: relative; border-radius: 3px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(10,17,23,.92), rgba(6,10,14,.92)); backdrop-filter: blur(6px);
+}
+:root:not([data-theme="light"]) .panel::before,
+:root:not([data-theme="light"]) .cell::before,
+:root:not([data-theme="light"]) .ag-card::before,
+:root:not([data-theme="light"]) .ag-trace::before {
+  content: ''; position: absolute; inset: -1px; pointer-events: none; z-index: 2;
+  --c: rgba(59,232,224,.85);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 11px 1px no-repeat,    linear-gradient(var(--c), var(--c)) top left / 1px 11px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 11px 1px no-repeat,   linear-gradient(var(--c), var(--c)) top right / 1px 11px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 11px 1px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 1px 11px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 11px 1px no-repeat,linear-gradient(var(--c), var(--c)) bottom right / 1px 11px no-repeat;
+}
+:root:not([data-theme="light"]) .cell:hover { transform: none; border-color: rgba(59,232,224,.35); }
+
+/* labels: small mono caps; numbers: light and large, like an instrument */
+:root:not([data-theme="light"]) .panel h2,
+:root:not([data-theme="light"]) .cell .k,
+:root:not([data-theme="light"]) th {
+  font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #8fb3bd;
+}
+:root:not([data-theme="light"]) .cell .v { font-weight: 300; font-size: 34px; letter-spacing: -.03em; }
+:root:not([data-theme="light"]) .tag { border-radius: 2px; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+:root:not([data-theme="light"]) .chip { border-radius: 3px; }
+:root:not([data-theme="light"]) .btn, :root:not([data-theme="light"]) .seg, :root:not([data-theme="light"]) .seg button { border-radius: 3px; }
+:root:not([data-theme="light"]) .sidebar { border-right: 1px solid var(--line); background: rgba(4,8,11,.82); }
+:root:not([data-theme="light"]) .nav-i { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border-radius: 3px; }
+:root:not([data-theme="light"]) .nav-i.on { color: var(--signal); background: rgba(59,232,224,.07); box-shadow: inset 2px 0 0 var(--signal); }
+:root:not([data-theme="light"]) .pagehead h1 { font-weight: 300; letter-spacing: -.02em; }
+
+/* ---------- Active agents ---------- */
+.agents { margin: 0 0 18px; }
+.ag-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.ag-head h2 { margin: 0; font-size: 24px; font-weight: 300; letter-spacing: -.01em; color: var(--text); }
+.ag-sub { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ag-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.ag-left { display: grid; gap: 14px; grid-template-rows: auto auto; min-width: 0; }
+.ag-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ag-card { padding: 0; overflow: hidden; display: grid; grid-template-columns: minmax(150px, 40%) 1fr; min-height: 168px; }
+.ag-card.hero { min-height: 250px; border-color: rgba(59,232,224,.45); box-shadow: 0 0 60px -20px rgba(59,232,224,.35) inset; }
+.ag-card .ag-art { position: relative; min-width: 0; }
+.ag-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ag-body { padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ag-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #dbe9ee; font-size: 15px; }
+.ag-title small { font-family: var(--mono); color: var(--muted); font-size: 11px; }
+.ag-stats { display: flex; gap: 22px; flex-wrap: wrap; }
+.ag-stat b { display: block; font-size: 38px; font-weight: 300; line-height: 1.05; letter-spacing: -.03em; color: var(--signal); }
+.ag-stat b.w { color: var(--text); }
+.ag-card:not(.hero) .ag-stat b { font-size: 28px; }
+.ag-stat span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ag-desc { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin-top: auto; }
+.ag-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+.ag-foot a { color: var(--signal); text-decoration: none; cursor: pointer; }
+.ag-wave { display: inline-flex; align-items: center; gap: 2px; height: 14px; }
+.ag-wave i { width: 2px; background: var(--signal); height: 4px; animation: agw 1.1s ease-in-out infinite; opacity: .85; }
+.ag-wave i:nth-child(2n) { animation-delay: .2s; } .ag-wave i:nth-child(3n) { animation-delay: .45s; } .ag-wave i:nth-child(5n) { animation-delay: .7s; }
+.ag-off .ag-wave i { animation: none; opacity: .3; }
+@keyframes agw { 0%, 100% { height: 3px; } 50% { height: 13px; } }
+.ag-st { position: absolute; top: 0; left: 0; z-index: 3; font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .12em; padding: 4px 10px; display: inline-flex; gap: 6px; align-items: center; }
+.ag-st.run { background: #3be8e0; color: #031416; }
+.ag-st.idle { background: #1a262d; color: #9db2bb; }
+.ag-st.wait { background: #20303a; color: #7fd6e6; }
+.ag-st.halt { background: #3a2c0a; color: #fbbf24; }
+.ag-st.fail { background: #3a1318; color: #fb7185; }
+
+/* reasoning trace */
+.ag-trace { padding: 16px 18px; display: flex; flex-direction: column; min-width: 0; }
+.ag-trace h3 { margin: 0 0 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8fb3bd; font-weight: 500; }
+.ag-tr { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; position: relative; }
+.ag-tr::before { content: ''; position: absolute; left: 62px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
+.ag-tr li { display: grid; grid-template-columns: 48px 16px 1fr; gap: 6px; align-items: start; font-size: 12.5px; line-height: 1.4; }
+.ag-tr time { font-family: var(--mono); color: #b9a24a; font-size: 11.5px; }
+.ag-tr li.trade time { color: #34d399; } .ag-tr li.error time { color: #fb923c; }
+.ag-tr .pip { width: 9px; height: 9px; margin-top: 4px; border: 1.5px solid #4a5d68; background: #04070a; border-radius: 50%; position: relative; z-index: 1; }
+.ag-tr li.trade .pip { border-color: #34d399; background: #34d399; } .ag-tr li.error .pip { border-color: #fb923c; }
+.ag-tr li.info .pip { border-color: var(--signal); }
+.ag-tr .txt { color: #cfe0e6; padding: 3px 8px; border: 1px solid transparent; border-radius: 2px; overflow-wrap: anywhere; }
+.ag-tr li.trade .txt { border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.06); }
+.ag-tr li.error .txt { border-color: rgba(251,146,60,.35); background: rgba(251,146,60,.06); color: #fdba74; }
+.ag-empty { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+@media (max-width: 1180px) { .ag-grid { grid-template-columns: 1fr; } .ag-row { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .ag-card { grid-template-columns: 1fr; } .ag-card .ag-art { height: 140px; } }
+/* light theme: keep it readable */
+:root[data-theme="light"] .ag-card, :root[data-theme="light"] .ag-trace { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+:root[data-theme="light"] .ag-stat b { color: #0e7490; } :root[data-theme="light"] .ag-st.idle { background: #e5e9ef; color: #4b5b6d; }
+:root[data-theme="light"] .ag-tr .txt { color: #1f2a3a; } :root[data-theme="light"] .ag-head h2 { color: #0f1a2a; }
