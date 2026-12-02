@@ -1,0 +1,40 @@
+/* Polish pass: one colour family, tighter hero, P&L cards that match the instrument panels. Dark theme only. */
+:root:not([data-theme="light"]) #app[data-view="dashboard"] .pagehead {
+  min-height: 176px; border-radius: 3px; border: 1px solid #15242c;
+  background:
+    linear-gradient(rgba(59,232,224,.045) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgba(59,232,224,.045) 1px, transparent 1px) 0 0 / 28px 100%,
+    radial-gradient(ellipse at 82% 50%, rgba(59,232,224,.16), transparent 58%),
+    #060b10;
+  position: relative;
+}
+:root:not([data-theme="light"]) #app[data-view="dashboard"] .pagehead::before {
+  content: ''; position: absolute; inset: -1px; pointer-events: none;
+  --c: rgba(59,232,224,.85);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 14px 1px no-repeat, linear-gradient(var(--c), var(--c)) top left / 1px 14px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 14px 1px no-repeat, linear-gradient(var(--c), var(--c)) top right / 1px 14px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 14px 1px no-repeat, linear-gradient(var(--c), var(--c)) bottom left / 1px 14px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 14px 1px no-repeat, linear-gradient(var(--c), var(--c)) bottom right / 1px 14px no-repeat;
+}
+:root:not([data-theme="light"]) #app[data-view="dashboard"] .pagehead h1 { font-weight: 300; letter-spacing: -.035em; }
+:root:not([data-theme="light"]) .observatory-copy .eyebrow { color: #3be8e0; }
+:root:not([data-theme="light"]) .market-globe { filter: drop-shadow(0 0 22px rgba(59,232,224,.30)); max-height: 190px; }
+
+:root:not([data-theme="light"]) .pnl-grid { gap: 10px; }
+:root:not([data-theme="light"]) .pnl-card,
+:root:not([data-theme="light"]) .pnl-card + .pnl-card {
+  position: relative; border-radius: 3px; border: 1px solid #15242c; box-shadow: none;
+  background: linear-gradient(180deg, rgba(10,17,23,.92), rgba(6,10,14,.92));
+  padding: 14px 20px 16px; display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 16px;
+  --accent: #6f8794;
+}
+:root:not([data-theme="light"]) .pnl-card::before {
+  content: ''; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; background: var(--edge, #3be8e0);
+}
+:root:not([data-theme="light"]) .pnl-card:has(.up) { --edge: #34d399; }
+:root:not([data-theme="light"]) .pnl-card:has(.down) { --edge: #fb7185; }
+:root:not([data-theme="light"]) .pnl-label { grid-column: 1 / -1; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #8fb3bd; }
+:root:not([data-theme="light"]) .pnl-label span { border: 0; padding: 0; font-size: 10px; color: #6f8794; }
+:root:not([data-theme="light"]) .pnl-value { font-weight: 300; font-size: 34px; margin: 6px 0 0; }
+:root:not([data-theme="light"]) .pnl-note { align-self: end; text-align: right; max-width: 210px; padding-bottom: 5px; }
