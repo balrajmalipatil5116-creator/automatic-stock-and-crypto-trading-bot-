@@ -1,0 +1,14 @@
+{
+  "auc": 0.572,
+  "train_rows": 40872,
+  "test_rows": 17527,
+  "base_rate": 0.375,
+  "symbols": ["AAPL", "MSFT", "NVDA"],
+  "thresholds": [
+    {"p": 0.55, "signals": 184, "avg_net": 0.005174, "win_rate": 0.543},
+    {"p": 0.60, "signals": 47, "avg_net": 0.000775, "win_rate": 0.532},
+    {"p": 0.65, "signals": 13, "avg_net": null, "win_rate": null},
+    {"p": 0.70, "signals": 1, "avg_net": null, "win_rate": null}
+  ],
+  "trained_at": "from your last training run (AAPL, MSFT, NVDA)"
+}

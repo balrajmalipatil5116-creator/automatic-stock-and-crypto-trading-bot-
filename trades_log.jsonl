@@ -1,0 +1,9 @@
+{"ts": 1795120485.9112618, "symbol": "PLTR", "side": "buy", "qty": 6, "price": 153.38, "source": "auto", "dry_run": false}
+{"ts": 1795120803.236802, "symbol": "TSLA", "side": "buy", "qty": 2, "price": 375.25, "source": "auto", "dry_run": false}
+{"ts": 1795121874.154944, "symbol": "NVDA", "side": "buy", "qty": 6, "price": 146.09, "source": "auto", "dry_run": false}
+{"ts": 1795191184.1754656, "symbol": "NVDA", "side": "buy", "qty": 7, "price": 137.84, "source": "auto", "dry_run": false}
+{"ts": 1795192137.2381942, "symbol": "NVDA", "side": "sell", "qty": 7, "price": 136.74, "source": "auto", "dry_run": false}
+{"ts": 1795198911.8763442, "symbol": "NVDA", "side": "buy", "qty": 7, "price": 136.34, "source": "auto", "dry_run": false}
+{"ts": 1795200179.7806702, "symbol": "NVDA", "side": "sell", "qty": 7, "price": 135.65, "source": "auto", "dry_run": false}
+{"ts": 1795247110.3233953, "symbol": "DOGE-USD", "side": "buy", "qty": 941.796949, "price": 0.05309, "source": "auto", "dry_run": false}
+{"ts": 1795247409.431181, "symbol": "BTC-USD", "side": "buy", "qty": 0.000866, "price": 57748.09, "source": "auto", "dry_run": false}
