@@ -66,7 +66,4 @@ This repository is shared for evaluation. See `LICENSE`: all rights reserved, no
 ## Team Quant Sherlocks
 
 - Balraj Malipatil
-- Abhishek
-- Darshan
 
-Guide: [ADD: Guide name]
