@@ -1,0 +1,21 @@
+# secrets and local data: never push these
+.env
+*.env
+astb.db
+*.db
+*.sqlite3
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# models and big files (remove the next line if you want to share the trained model)
+*.pkl
+*.joblib
+
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
